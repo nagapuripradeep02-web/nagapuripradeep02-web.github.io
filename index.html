@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pradeep Nagapuri — AI deployment, built on real operations</title>
+<meta name="description" content="Pradeep Nagapuri: I put AI to work inside real business operations. Kiri, Viditra, a daily job-search pipeline and a procurement 3-way match you can try in the browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">Pradeep Nagapuri</a>
+  <nav aria-label="Sections">
+    <a href="#procurement">3-way match</a>
+    <a href="#kiri">Kiri</a>
+    <a href="#viditra">Viditra</a>
+    <a href="#jobhunt">Job pipeline</a>
+    <a href="#github">GitHub</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <p class="eyebrow">Forward Deployed Engineer · AI solutions &amp; deployment · Dresden, open to anywhere in Germany</p>
+  <h1>I put AI to work inside real business operations, and measure whether it worked.</h1>
+  <p class="lede">I start from how the work is really done: a buyer checking invoices, a teacher in a class, my own
+    morning job search. Then I build the AI system that does it, with checks that catch its mistakes.
+    I build by directing AI coding agents (Claude Code) and reviewing what they produce.</p>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><span class="num">~2,000</span><span class="lbl">hours building AI products since Sep 2025</span></div>
+    <div class="stat" role="listitem"><span class="num">1,867</span><span class="lbl">commits on Kiri, my personal AI operator, since 15.10.2026</span></div>
+    <div class="stat" role="listitem"><span class="num">2,900+</span><span class="lbl">model answers live in Viditra's answer book</span></div>
+    <div class="stat" role="listitem"><span class="num">06:30</span><span class="lbl">daily: my job pipeline runs itself on a server</span></div>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#procurement">Try the 3-way match ↓</a>
+    <a class="btn" href="mailto:nagapuripradeep2000@gmail.com">Email me</a>
+  </div>
+</section>
+
+<!-- ============ PROCUREMENT ============ -->
+<section id="procurement" class="block">
+  <div class="block-head">
+    <p class="kicker">01 · Procurement automation · <a href="https://github.com/nagapuripradeep02-web/procurement-automation-toolkit" target="_blank" rel="noopener">public repo</a></p>
+    <h2>Three-way match: pay an invoice only when it agrees with the order and the delivery.</h2>
+    <p>A buyer in SAP MM's purchase-to-pay process checks every invoice against the purchase order (PO) and the
+      goods receipt (GR) by hand. My Python toolkit does it from CSV extracts in seconds, plus a supplier
+      scorecard and reorder points. <strong>Try it:</strong> change any number in the blue cells and watch the
+      exceptions update. Clear a GR or invoice cell to make that document "missing".</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Procurement checks">
+    <button role="tab" aria-selected="true" data-tab="match">3-way match</button>
+    <button role="tab" aria-selected="false" data-tab="kpi">Supplier KPIs</button>
+    <button role="tab" aria-selected="false" data-tab="reorder">Reorder points</button>
+    <button class="reset" id="proc-reset" type="button">Reset sample data</button>
+  </div>
+
+  <div class="tabpanel" data-panel="match">
+    <div class="match-layout">
+      <div class="table-wrap">
+        <table class="data" id="match-table">
+          <thead>
+            <tr><th>PO</th><th>Supplier</th><th>SKU</th>
+              <th class="grp">PO qty</th><th>PO €/unit</th>
+              <th class="grp">GR qty</th>
+              <th class="grp">Inv qty</th><th>Inv €/unit</th>
+              <th>Status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <aside class="exceptions">
+        <h3><span id="exc-count">0</span> exceptions for the buyer</h3>
+        <ul id="exc-list"></ul>
+        <p class="fine">Rules: missing GR → do not pay · missing invoice · qty short · over-billed qty · price
+          difference over €0.01. Same rules as <code>src/three_way_match.py</code>, re-written in JavaScript for
+          this page. Sample data is synthetic.</p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="tabpanel" data-panel="kpi" hidden>
+    <div class="table-wrap">
+      <table class="data" id="kpi-table">
+        <thead><tr><th>Supplier</th><th>Lines</th><th>On time</th><th>Avg lead time</th><th>Defect rate</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="fine">On time = received on or before the promised date. Lead time = order to receipt. Defect rate =
+      defective units ÷ units received. Recomputed from the goods receipts on the first tab.</p>
+  </div>
+
+  <div class="tabpanel" data-panel="reorder" hidden>
+    <div class="table-wrap">
+      <table class="data" id="reorder-table">
+        <thead><tr><th>SKU</th><th>Item</th><th class="grp">On hand</th><th>Demand/day</th><th>Lead days</th><th>Safety</th><th>Reorder point</th><th>Order now</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="fine">Reorder point = demand per day × lead time + safety stock. Anything below it is flagged with a
+      suggested quantity back to the reorder point. Change "On hand" to see it move.</p>
+  </div>
+
+  <p class="why"><strong>Where it comes from:</strong> I did procurement, inventory control and supplier assessment
+    in SAP and Excel as an intern, and shipment, order and billing checks at DSV. The toolkit automates the checks
+    those desks do by hand.</p>
+</section>
+
+<!-- ============ KIRI ============ -->
+<section id="kiri" class="block alt">
+  <div class="block-head">
+    <p class="kicker">02 · Kiri, my personal AI operator · private repo</p>
+    <h2>One phone app that sends any task to the right Claude Code project, and asks before anything leaves.</h2>
+    <p>I type or say a task. Kiri runs it in the right Claude Code session, on my server or my laptop, and brings
+      back answers and approval cards. It talks with me by voice or text, drafts emails and LinkedIn and X posts, checks
+      trams and plans routes, and is connected to my Obsidian vault, my second brain.
+      <strong>Nothing is sent or posted without my tap.</strong> I use it myself every day; it is still in progress.</p>
+  </div>
+
+  <div class="kiri-layout">
+    <div class="phone-col">
+      <div class="scenario-buttons" role="group" aria-label="Example flows">
+        <button type="button" data-scenario="task" class="on">Run a task</button>
+        <button type="button" data-scenario="post">Draft a post</button>
+        <button type="button" data-scenario="morning">Morning</button>
+      </div>
+      <div class="phone" aria-live="polite">
+        <div class="phone-top"><span class="dot"></span> Kiri</div>
+        <div class="chat" id="kiri-chat"></div>
+      </div>
+      <p class="fine center">An illustration of real flows, not a screen recording.</p>
+    </div>
+
+    <div class="arch">
+      <h3>How it is built</h3>
+      <ol class="arch-flow">
+        <li><strong>Android phone app</strong><span>speech recognition and voice models on the phone, plus an online voice</span></li>
+        <li><strong>Private network (Tailscale)</strong><span>the server is reachable only from my own devices</span></li>
+        <li><strong>Server, 24/7</strong><span>the Kiri agent, its tools and its memory</span></li>
+        <li><strong>Claude Code sessions</strong><span>on the laptop or the server: Kiri lists, opens, sends work to, checks, closes and moves them</span></li>
+      </ol>
+      <ul class="chips">
+        <li>Voice or text</li>
+        <li>Reads Gmail; an email goes only after my Allow tap</li>
+        <li>Drafts LinkedIn and X posts, never publishes them itself</li>
+        <li>Live Dresden trams, buses and trains</li>
+        <li>Obsidian vault: changes a note only after my yes</li>
+      </ul>
+      <div class="mini-stats">
+        <div><span class="num">1,867</span><span>commits</span></div>
+        <div><span class="num">108</span><span>merged pull requests</span></div>
+        <div><span class="num">402</span><span>automated test files</span></div>
+        <div><span class="num">2,892</span><span>issue-register entries</span></div>
+      </div>
+      <p class="fine">Measured on GitHub 10.12.2026. Also 75 assistant tools. Every bug, failed check and mistake, mine or the AI's, gets a register
+        entry with its root cause, so the same mistake is caught next time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDITRA ============ -->
+<section id="viditra" class="block">
+  <div class="block-head">
+    <p class="kicker">03 · Viditra, AI education product for teachers · founder and lead builder since Feb 2026 · <a href="https://viditra.co" target="_blank" rel="noopener">viditra.co</a></p>
+    <h2>Interactive simulations for teachers and an AI-backed answer book for students, both live.</h2>
+    <p>I built Viditra, an AI education product for teachers, and about 100 people use it for free (Dec 2026).</p>
+  </div>
+
+  <div class="cards two">
+    <a class="card link" href="https://app.viditra.co" target="_blank" rel="noopener">
+      <p class="card-k">Teacher app · app.viditra.co</p>
+      <p class="big">96</p>
+      <p>simulations live: 78 physics, 12 chemistry, 6 maths. Login, self-serve trial, payments (Razorpay). Free for
+        every teacher until 31.03.2027.</p>
+    </a>
+    <a class="card link" href="https://answers.viditra.co" target="_blank" rel="noopener">
+      <p class="card-k">Student answer book · answers.viditra.co</p>
+      <p class="big">2,900+</p>
+      <p>step-by-step model answers across 10 board-exam papers and 3 streams. Vidi, an AI study companion, costs
+        about $0.0004 per reply. Google sign-in so a paid pass follows the student.</p>
+    </a>
+  </div>
+
+  <div class="experiment">
+    <div class="exp-text">
+      <h3>A prompt fix, proven by test, not by feel</h3>
+      <p>I graded <strong>2,040 test calls</strong> (204 physics answers × 10 student questions) against the authored
+        answers. Moving one length rule out of the cached system prompt and into the per-request part cut over-long
+        "explain the physics" replies from 71% to 13% (that question type only).</p>
+      <p>One of three rounds made things <em>worse</em>. Only the re-test showed it.</p>
+    </div>
+    <div class="exp-chart" aria-label="Over-long replies before and after the fix">
+      <div class="bar-row"><span class="bar-lbl">Before</span><div class="bar-track"><div class="bar before" data-w="71"></div></div><span class="bar-val">71%</span></div>
+      <div class="bar-row"><span class="bar-lbl">After</span><div class="bar-track"><div class="bar after" data-w="13"></div></div><span class="bar-val">13%</span></div>
+      <p class="fine">Share of over-long replies, "explain the physics" questions.</p>
+    </div>
+  </div>
+
+  <div class="chain">
+    <h3>How a new simulation ships</h3>
+    <p>15 scoped agent roles. Every new simulation passes a six-agent chain. A failed check goes back to the agent
+      that owns it, and every defect class that repeats becomes a permanent automated check.</p>
+    <ol class="steps">
+      <li>Design</li><li>Write</li><li>Audit</li><li>Visual check</li><li class="ship">Live</li>
+    </ol>
+  </div>
+  <p class="fine">The project has 214 merged pull requests and 2,350+ commits since Feb 2026; automated checks on every push since
+    July 2026. Measured 17.11.2026.</p>
+</section>
+
+<!-- ============ JOB HUNT ============ -->
+<section id="jobhunt" class="block alt">
+  <div class="block-head">
+    <p class="kicker">04 · Job hunt pipeline · private repo</p>
+    <h2>My own job search runs as an AI pipeline on a server every morning.</h2>
+    <p>Scripts do the mechanical work. The model does every judgement. A fresh AI reviewer checks each judgement
+      before I see it. <strong>Click a step.</strong></p>
+  </div>
+
+  <div class="pipeline">
+    <ol class="pipe-steps" role="tablist" aria-label="Pipeline steps"></ol>
+    <div class="pipe-detail" id="pipe-detail" aria-live="polite"></div>
+  </div>
+
+  <div class="cards three">
+    <div class="card"><p class="card-k">Guardrail</p><p>Gmail read tools are allowed in the unattended run; every
+      Gmail write tool is denied.</p></div>
+    <div class="card"><p class="card-k">Guardrail</p><p>Every claim in a CV or letter must come from one checked
+      facts file. This page is built from the same file.</p></div>
+    <div class="card"><p class="card-k">Resilience</p><p>When the AI usage limit is used up, the run waits and asks
+      again every 15 minutes for up to 5.5 hours, and says so if it gave up.</p></div>
+  </div>
+</section>
+
+<!-- ============ GITHUB ============ -->
+<section id="github" class="block">
+  <div class="block-head">
+    <p class="kicker">05 · GitHub · <a href="https://github.com/nagapuripradeep02-web" target="_blank" rel="noopener">github.com/nagapuripradeep02-web</a></p>
+    <h2>Public code, and an honest note about the private work.</h2>
+    <p>Kiri, Viditra and the job pipeline hold private data, so their repos are private. I am happy to walk you
+      through them on a call, screen shared.</p>
+  </div>
+  <div class="cards single">
+    <a class="card link" href="https://github.com/nagapuripradeep02-web/procurement-automation-toolkit" target="_blank" rel="noopener">
+      <p class="card-k">Python · public</p>
+      <h3>procurement-automation-toolkit</h3>
+      <p>3-way matching, supplier KPIs and reorder points, with tests. The demo above.</p>
+    </a>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="block alt">
+  <div class="block-head">
+    <p class="kicker">06 · About</p>
+    <h2>Logistics background, AI builder by practice.</h2>
+  </div>
+  <div class="about-grid">
+    <ul class="timeline">
+      <li><span class="when">02/2026 – now</span><strong>Founder and lead builder, Viditra</strong><span>AI education product for teachers, viditra.co</span></li>
+      <li><span class="when">09/2025 – 01/2026</span><strong>Independent AI automation projects</strong><span>Restaurant back office: supplier receipts by email → purchase records with n8n and OCR</span></li>
+      <li><span class="when">03/2025 – 09/2025</span><strong>Student Assistant, Air Freight, DSV Air &amp; Sea Germany, Dresden</strong><span>Cut a weekly report from ~10 to 2 minutes with Excel macros; Power BI KPI dashboards; found a wrong cost-report formula worth more than $10,000</span></li>
+      <li><span class="when">05/2023 – 09/2023</span><strong>Internship Trainee, Skyy Skill Academy, Hyderabad</strong><span>Procurement, inventory control and supplier assessment in SAP and Excel</span></li>
+    </ul>
+    <div class="about-side">
+      <h3>Education</h3>
+      <p>MBA, Logistics Management, Dresden International University, 2023–2026<br>
+        B.Tech, Mechanical Engineering, GRIET Hyderabad, 2019–2023<br>
+        SAP S/4HANA (TS410) university certificate, 2024<br>
+        1st place, "The Fresh Connection" supply-chain simulation</p>
+      <h3>Languages</h3>
+      <p>English (C1) · German (A2) · Hindi, Telugu (native)</p>
+      <h3>Tools I use</h3>
+      <p>Claude Code multi-agent pipelines · prompt testing with graded test sets · MCP (database, browser) · n8n ·
+        VAPI · Supabase · Cloudflare Workers · GitHub Actions · REST APIs, webhooks, OAuth 2.0 · SAP S/4HANA ·
+        Power BI</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <h2>Let's talk.</h2>
+  <p><a href="mailto:nagapuripradeep2000@gmail.com">nagapuripradeep2000@gmail.com</a> ·
+    <a href="https://www.linkedin.com/in/nagapuri-pradeep" target="_blank" rel="noopener">LinkedIn</a> ·
+    <a href="https://github.com/nagapuripradeep02-web" target="_blank" rel="noopener">GitHub</a></p>
+  <p class="fine">Dresden, Germany · numbers on this page are dated where they were measured.</p>
+</footer>
+
+<script src="procurement.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
