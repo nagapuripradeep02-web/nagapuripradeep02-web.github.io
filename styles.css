@@ -1,6 +1,6 @@
 /* Calm, premium, no outside fonts: each device's own system font. One sharp accent (red), used sparingly. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #ffffff;
   --panel: #f1f3f5;
   --steel: #d5dbe0;
@@ -19,13 +19,6 @@
   --shadow: 0 24px 60px -28px rgba(11, 13, 15, .35);
   --r: 20px;
   --font: "Inter", ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16191c; --panel: #1e2226; --steel: #2b3136; --line: #2a2f34; --ink: #f2f4f5; --soft: #b7bfc6;
-    --mute: #8a939b; --red: #ff4a3d; --red-soft: #3a1c1a; --ok: #4cc38a; --ok-soft: #16301f; --amber: #f0a646;
-    --amber-soft: #33270f; --btn: #f2f4f5; --btn-ink: #16191c; --shadow: 0 24px 60px -28px rgba(0, 0, 0, .8);
-  }
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -114,6 +107,12 @@ figcaption { text-align: center; font-size: 13px; color: var(--mute); margin-top
 .figs dd { margin: 2px 0 0; font-size: 14px; color: var(--mute); line-height: 1.35; }
 .case-text .note { margin-top: 12px; }
 
+.can { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-self: start; }
+.can li { background: var(--panel); border-radius: 14px; padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.can b { font-weight: 600; font-size: 15px; }
+.can span { font-size: 14px; color: var(--soft); line-height: 1.4; }
+.can li:first-child { background: var(--ink); color: var(--bg); }
+.can li:first-child span { color: color-mix(in srgb, var(--bg) 75%, transparent); }
 .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: f; }
 .flow li { counter-increment: f; display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px;
   background: var(--panel); border-radius: 14px; padding: 14px 16px; }
@@ -227,6 +226,7 @@ td.ed input::placeholder { color: var(--red); }
   .bar nav .btn { display: none; }
   .actions .btn { flex: 1 1 auto; }
   .figs { gap: 10px; }
+  .can { grid-template-columns: minmax(0, 1fr); }
   .step-row, .cv li { grid-template-columns: minmax(0, 1fr); }
   .cv time { grid-row: auto; }
   .fab { display: inline-flex; position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 30;

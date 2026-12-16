@@ -8,21 +8,22 @@
   /* ---------- Kiri: example flows (an illustration) ---------- */
   const FLOWS = [
     [
+      { kiri: "Your shift starts soon. Leave home in 15 minutes." },
+      { kiri: "There is a problem on your tram line this morning." },
+      { me: "Find me another way." },
+      { card: "Route to work", code: "Google Maps · from your location", acts: ["Show route"], pick: "Show route" },
+    ],
+    [
+      { kiri: "One urgent email came in." },
+      { me: "Read it and draft a reply." },
+      { card: "Reply draft", code: "Your reply appears here, ready to edit.", acts: ["Send", "Edit"] },
+      { kiri: "It goes only after your yes." },
+    ],
+    [
       { me: "Run the tests in FrontDesk and tell me if anything fails." },
       { kiri: "Sending it to the FrontDesk session." },
       { card: "Claude Code wants to run a command", code: "npm test", acts: ["Allow", "Deny"], pick: "Allow" },
       { kiri: "Started. I'll tell you when the session finishes." },
-    ],
-    [
-      { me: "Draft a LinkedIn post about what I learned testing prompts." },
-      { kiri: "Here's a draft. Nothing is posted until you tap." },
-      { card: "LinkedIn draft", code: "Your draft appears here, ready to edit.", acts: ["Post", "Edit"] },
-    ],
-    [
-      { kiri: "Good morning. Here's what's new." },
-      { card: "This morning", code: "AI news · new email · today's job list", acts: ["Read it to me"], pick: "Read it to me" },
-      { me: "Any new emails?" },
-      { kiri: "Checking Gmail. A reply goes only after your Allow tap." },
     ],
   ];
   const chat = $("#chat");

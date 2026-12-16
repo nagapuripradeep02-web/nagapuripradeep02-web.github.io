@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pradeep Nagapuri</title>
 <meta name="description" content="Pradeep Nagapuri, Forward Deployed Engineer and AI solutions builder in Dresden. Kiri, Viditra, a procurement 3-way match you can try, and a daily AI job-search pipeline.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16191c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -40,11 +40,11 @@
       <div class="chat" id="chat" aria-live="polite"></div>
     </div>
     <div class="flows" role="group" aria-label="Example flows">
-      <button type="button" data-f="0" aria-pressed="true">Run a task</button>
-      <button type="button" data-f="1" aria-pressed="false">Draft a post</button>
-      <button type="button" data-f="2" aria-pressed="false">Morning</button>
+      <button type="button" data-f="0" aria-pressed="true">Leave for work</button>
+      <button type="button" data-f="1" aria-pressed="false">Urgent email</button>
+      <button type="button" data-f="2" aria-pressed="false">Run a task</button>
     </div>
-    <figcaption>Kiri, my personal AI operator. An illustration of real flows.</figcaption>
+    <figcaption>Kiri, my personal AI assistant. An illustration of real flows.</figcaption>
   </figure>
 </section>
 
@@ -54,10 +54,11 @@
   <!-- Kiri -->
   <article class="case">
     <div class="case-text">
-      <p class="tag">Personal AI operator · private repo · since Oct 2026</p>
+      <p class="tag">Personal AI assistant · voice · private repo · since Oct 2026</p>
       <h3>Kiri</h3>
-      <p>One phone app that sends any task to the right Claude Code project, on my laptop or my server, and brings
-        back answers and approval cards. Nothing is sent or posted without my tap.</p>
+      <p>My personal AI assistant. I just talk to it, and it does the work for me. Think of a voice assistant like
+        Meta AI, but one that acts: it runs my projects, watches my email, my work shifts, the weather and the trams,
+        and tells me before I have to ask. Nothing is sent or posted without my yes.</p>
       <dl class="figs">
         <div><dt>1,867</dt><dd>commits</dd></div>
         <div><dt>402</dt><dd>automated test files</dd></div>
@@ -65,22 +66,27 @@
       </dl>
       <p class="note">Measured on GitHub 10.12.2026.</p>
     </div>
-    <ol class="flow">
-      <li><b>Phone app</b><span>speech recognition and voice on the phone</span></li>
-      <li><b>Private network</b><span>Tailscale; only my own devices reach the server</span></li>
-      <li><b>Server</b><span>the Kiri agent, its tools and its memory</span></li>
-      <li><b>Claude Code sessions</b><span>lists, opens, sends work to, checks, closes and moves them</span></li>
-    </ol>
+    <ul class="can">
+      <li><b>Talk to it</b><span>"Hey Jarvis" on my phone, then voice or text</span></li>
+      <li><b>Email</b><span>checks every 30 minutes and tells me what is urgent; drafts replies</span></li>
+      <li><b>Work shifts</b><span>reads my shift calendar, says when to leave, and tells me when a shift moves</span></li>
+      <li><b>Trams and trains</b><span>live Dresden trams and Deutsche Bahn; warns me about a tram problem before work</span></li>
+      <li><b>Weather</b><span>the forecast for any day, and weather alerts</span></li>
+      <li><b>Maps</b><span>routes and places nearby with Google Maps, from where I am</span></li>
+      <li><b>Job search</b><span>today's job list and my application tracker</span></li>
+      <li><b>Real work</b><span>sends tasks to the right Claude Code project on my laptop or server, and brings back the answer</span></li>
+      <li><b>Posts</b><span>drafts LinkedIn and X posts</span></li>
+      <li><b>Memory</b><span>remembers what I told it, and reads my Obsidian notes</span></li>
+    </ul>
     <details>
-      <summary>What it does</summary>
+      <summary>How it is built</summary>
       <div class="more">
-        <ul class="chips">
-          <li>Voice or text</li>
-          <li>Reads Gmail; an email goes only after my Allow tap</li>
-          <li>Drafts LinkedIn and X posts, never publishes them itself</li>
-          <li>Live Dresden trams, buses and trains</li>
-          <li>Obsidian vault: changes a note only after my yes</li>
-        </ul>
+        <ol class="flow">
+          <li><b>Phone app</b><span>wake word and speech recognition on the phone, plus an online voice</span></li>
+          <li><b>Private network</b><span>Tailscale; only my own devices reach the server</span></li>
+          <li><b>Server, day and night</b><span>the Kiri agent, its tools, its memory and its alerts</span></li>
+          <li><b>Claude Code sessions</b><span>on the laptop or the server: Kiri opens, sends work to, checks and closes them</span></li>
+        </ol>
         <p>108 merged pull requests and 75 assistant tools. Every bug, failed check and mistake, mine or the AI's,
           gets a register entry with its root cause, so the same mistake is caught next time. I use Kiri myself every
           day; it is still in progress.</p>
