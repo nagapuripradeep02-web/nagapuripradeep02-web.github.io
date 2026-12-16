@@ -56,9 +56,9 @@
     <div class="case-text">
       <p class="tag">Personal AI assistant · voice · private repo · since Oct 2026</p>
       <h3>Kiri</h3>
-      <p>My personal AI assistant. I just talk to it, and it does the work for me. Think of a voice assistant like
-        Meta AI, but one that acts: it runs my projects, watches my email, my work shifts, the weather and the trams,
-        and tells me before I have to ask. Nothing is sent or posted without my yes.</p>
+      <p>My personal AI assistant, in the same family as OpenClaw and Muse: I just talk to it, and it does the
+        work for me. It runs my projects, watches my email, my work shifts, the weather and the trams, and tells me
+        before I have to ask. Nothing is sent or posted without my yes.</p>
       <dl class="figs">
         <div><dt>1,867</dt><dd>commits</dd></div>
         <div><dt>402</dt><dd>automated test files</dd></div>
@@ -124,6 +124,44 @@
         <p>Teachers: <a href="https://app.viditra.co" target="_blank" rel="noopener">app.viditra.co</a>, free until
           31.03.2027. Students: <a href="https://answers.viditra.co" target="_blank" rel="noopener">answers.viditra.co</a>,
           10 board-exam papers. The project has 214 merged pull requests and 2,350+ commits (measured 17.11.2026).</p>
+      </div>
+    </details>
+  </article>
+
+  <!-- AI video studio -->
+  <article class="case">
+    <div class="case-text">
+      <p class="tag">AI agents · Remotion · Blender · private repo · since Sep 2026</p>
+      <h3>AI video studio</h3>
+      <p>My studio for short explainer videos, built in code: the pictures, the timing and every number on screen
+        come from files, and every number is tagged as measured, assumed or computed. It has posted two reels on
+        Instagram so far. Its newest part is a team of AI agents that research, write, plan the shots, build 3D scenes,
+        check each other's work and post through the official Instagram API, working through the night.</p>
+      <dl class="figs">
+        <div><dt>1,401</dt><dd>views on the first posted reel</dd></div>
+        <div><dt>15 / 20</dt><dd>script score needed to pass</dd></div>
+        <div><dt>151</dt><dd>commits</dd></div>
+      </dl>
+      <p class="note">Views measured at 94 hours, from the studio's weekly report of 26.11.2026.</p>
+    </div>
+    <ol class="flow">
+      <li><b>Researcher</b><span>finds the facts, only from pages it has actually read</span></li>
+      <li><b>Writer</b><span>writes the script in plain English</span></li>
+      <li><b>Viewer</b><span>reads the script like a stranger scrolling Instagram, checks every fact and scores it out of 20; below 15 it goes back</span></li>
+      <li><b>Director</b><span>plans the shots and writes the 3D scenes, rendered on a rented GPU</span></li>
+      <li><b>Reviewer</b><span>the last gate: checks the finished reel and decides if it may be posted</span></li>
+      <li><b>Publisher</b><span>posts it at 21:00, marked as AI-made, only if every check passed. The agents have not posted a reel yet.</span></li>
+    </ol>
+    <details>
+      <summary>How it is run</summary>
+      <div class="more">
+        <p>No reel is posted unless the Viewer pass, the fact check and the Reviewer pass all exist as files. A reel
+          that keeps failing is held and reported, never posted anyway.</p>
+        <p>Every reel is an experiment: one or two named changes and predictions written before the reel exists, then
+          checked against the real numbers. The second reel missed both of its main predictions (the hook held 61.6%
+          of viewers against a target of 82%), and the weekly report says so.</p>
+        <p>The studio's agents have no access to my personal assistant's private data, and rented GPU time is capped
+          at $0.70 an hour.</p>
       </div>
     </details>
   </article>
